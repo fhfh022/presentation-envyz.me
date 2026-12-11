@@ -1,0 +1,267 @@
+@import 'tailwindcss';
+
+@theme {
+  --animate-loading-bar: loading-bar 2s ease-in-out infinite;
+  --animate-fadeIn: fadeIn 0.01s ease-out forwards;
+
+  --color-primary: var(--aw-color-primary);
+  --color-secondary: var(--aw-color-secondary);
+  --color-accent: var(--aw-color-accent);
+  --color-default: var(--aw-color-text-default);
+  --color-muted: var(--aw-color-text-muted);
+
+  /* ===== envyz design system (2026-10-12) — ใช้ชื่อ brand-* / ink-* / surface แทนสี hex กระจัดกระจาย ===== */
+  /* brand = teal ของโลโก้ #00AD98 */
+  --color-brand-50: #e8f8f6;
+  --color-brand-100: #c8efea;
+  --color-brand-200: #95dfd5;
+  --color-brand-300: #5cccbe;
+  --color-brand-400: #26b8a7;
+  --color-brand-500: #00ad98;
+  --color-brand-600: #008f7e;
+  --color-brand-700: #007366;
+  --color-brand-800: #055b52;
+  --color-brand-900: #084b44;
+  /* ink = ตัวอักษร (heading #111C2D ของเดิม) */
+  --color-ink-900: #111c2d;
+  --color-ink-700: #334155;
+  --color-ink-500: #64748b;
+  --color-ink-300: #cbd5e1;
+  /* surface = พื้นหลังหน้า / การ์ด (สว่างสะอาดตา ตัดกับการ์ดขาวได้ชัด) */
+  --color-surface: #f5f7fa;
+  --color-surface-card: #ffffff;
+  /* accent อุ่นสำหรับราคา/โปรโมชัน */
+  --color-coral-500: #f2685b;
+  --color-amber-glow: #fbbf24;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 3px rgb(17 28 45 / 0.06), 0 8px 24px -10px rgb(17 28 45 / 0.14);
+  --shadow-card-hover: 0 4px 10px rgb(17 28 45 / 0.08), 0 16px 36px -14px rgb(0 115 102 / 0.24);
+
+  --font-sans:
+    var(--aw-font-sans, ui-sans-serif), ui-sans-serif, system-ui, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-serif:
+    var(--aw-font-serif, ui-serif), ui-serif, Georgia, Cambria,
+    'Times New Roman', Times, serif;
+  --font-heading:
+    var(--aw-font-heading, ui-sans-serif), ui-sans-serif, system-ui, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+  @keyframes loading-bar {
+    0% {
+      width: 0%;
+    }
+    50% {
+      width: 70%;
+    }
+    100% {
+      width: 100%;
+    }
+  }
+
+  @keyframes skeleton-shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+/* v3 compat (2026-10-12): ปุ่มเป็นมือชี้ + placeholder สีเทาเหมือน Tailwind v3 */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+}
+
+@layer base {
+  html {
+    font-family: "Kanit", system-ui, sans-serif;
+    overflow-x: clip;
+  }
+}
+
+/* เพิ่ม custom styles ได้ที่นี่ */
+
+/* ===== envyz design system utilities (2026-10-12) ===== */
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) { padding-inline: 1.5rem; }
+  @media (width >= 64rem) { padding-inline: 2rem; }
+}
+@utility card {
+  background-color: var(--color-surface-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgb(17 28 45 / 0.10);
+}
+@utility card-hover {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  &:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-2px); }
+}
+@utility text-gradient-brand {
+  background-image: linear-gradient(90deg, var(--color-brand-600), var(--color-brand-400));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-hero-aura {
+  background-color: var(--color-surface);
+  background-image:
+    radial-gradient(60% 55% at 12% 8%, rgb(0 173 152 / 0.14) 0%, transparent 70%),
+    radial-gradient(50% 50% at 88% 12%, rgb(38 184 167 / 0.11) 0%, transparent 72%);
+}
+@utility surface-dark-trust {
+  background-image: linear-gradient(135deg, var(--color-brand-700) 0%, var(--color-brand-800) 55%, var(--color-brand-900) 100%);
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: rgb(226 232 240 / 0.72);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(255 255 255 / 0.58) 50%,
+      transparent 100%
+    );
+    animation: skeleton-shimmer 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      animation: none;
+      display: none;
+    }
+  }
+}
+@utility range-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  pointer-events: none;
+  &::-webkit-slider-runnable-track {
+    height: 0.375rem;
+    background: transparent;
+  }
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    pointer-events: auto;
+    height: 1.125rem;
+    width: 1.125rem;
+    margin-top: -0.375rem;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 2px solid var(--color-brand-500);
+    box-shadow: 0 1px 4px rgb(17 28 45 / 0.18);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  &::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 4px rgb(0 173 152 / 0.16);
+  }
+  &::-moz-range-track {
+    height: 0.375rem;
+    background: transparent;
+  }
+  &::-moz-range-thumb {
+    pointer-events: auto;
+    height: 1.125rem;
+    width: 1.125rem;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 2px solid var(--color-brand-500);
+    box-shadow: 0 1px 4px rgb(17 28 45 / 0.18);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  &::-moz-range-thumb:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 4px rgb(0 173 152 / 0.16);
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink-900);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+}
+
+/* Infinite marquee สำหรับเสียงจากผู้ใช้บริการจริง (หยุดเมื่อ hover/focus/แตะ และเคารพ prefers-reduced-motion) */
+@keyframes review-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.review-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: review-marquee var(--marquee-duration, 42s) linear infinite;
+  will-change: transform;
+}
+
+.review-marquee-wrap:hover .review-marquee-track,
+.review-marquee-wrap:focus-within .review-marquee-track,
+.review-marquee-wrap[data-paused="true"] .review-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-marquee-wrap {
+    overflow-x: auto;
+  }
+  .review-marquee-track {
+    animation: none;
+  }
+}

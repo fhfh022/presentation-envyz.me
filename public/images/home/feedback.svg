@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Capa_1" x="0px" y="0px" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve" width="300" height="300" xmlns:svgjs="http://svgjs.dev/svgjs"><g width="100%" height="100%" transform="matrix(1,0,0,1,0,0)"><g>
+	
+		<polygon style="stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10;" points="&#10;&#9;&#9;256,15 277.129,49.49 316.459,58.926 290.187,89.678 293.366,130 256,114.516 218.634,130 221.813,89.678 195.541,58.926 &#10;&#9;&#9;234.871,49.49 &#9;" fill="none" fill-opacity="1" stroke="#4a4a4a" stroke-opacity="1" data-original-stroke-color="#000000ff" stroke-width="30" data-original-stroke-width="30"/>
+	
+		<polygon style="stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10;" points="&#10;&#9;&#9;75.459,15 96.588,49.49 135.918,58.926 109.646,89.678 112.825,130 75.459,114.516 38.093,130 41.272,89.678 15,58.926 &#10;&#9;&#9;54.331,49.49 &#9;" fill="none" fill-opacity="1" stroke="#4a4a4a" stroke-opacity="1" data-original-stroke-color="#000000ff" stroke-width="30" data-original-stroke-width="30"/>
+	
+		<polygon style="stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10;" points="&#10;&#9;&#9;436.541,15 415.412,49.49 376.082,58.926 402.354,89.678 399.175,130 436.541,114.516 473.907,130 470.728,89.678 497,58.926 &#10;&#9;&#9;457.669,49.49 &#9;" fill="none" fill-opacity="1" stroke="#4a4a4a" stroke-opacity="1" data-original-stroke-color="#000000ff" stroke-width="30" data-original-stroke-width="30"/>
+	<path style="stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10;" d="&#10;&#9;&#9;M497,219.669v176.663C497,412.165,484.165,425,468.331,425H318l-62,72l-62-72H43.669C27.835,425,15,412.165,15,396.331V219.669&#10;&#9;&#9;C15,203.835,27.835,191,43.669,191h424.663C484.165,191,497,203.835,497,219.669z" fill="none" fill-opacity="1" stroke="#4a4a4a" stroke-opacity="1" data-original-stroke-color="#000000ff" stroke-width="30" data-original-stroke-width="30"/>
+	<g>
+		
+			<line style="stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10;" x1="292" y1="332.288" x2="407" y2="332.288" fill="none" fill-opacity="1" stroke="#4a4a4a" stroke-opacity="1" data-original-stroke-color="#000000ff" stroke-width="30" data-original-stroke-width="30"/>
+		
+			<line style="stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10;" x1="105" y1="332.288" x2="220" y2="332.288" fill="none" fill-opacity="1" stroke="#4a4a4a" stroke-opacity="1" data-original-stroke-color="#000000ff" stroke-width="30" data-original-stroke-width="30"/>
+		
+			<line style="stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10;" x1="105" y1="272.29" x2="407" y2="272.29" fill="none" fill-opacity="1" stroke="#4a4a4a" stroke-opacity="1" data-original-stroke-color="#000000ff" stroke-width="30" data-original-stroke-width="30"/>
+	</g>
+</g></g></svg>

@@ -1,0 +1,17 @@
+{
+  "common": {
+    "welcome": "ຍິນດີຕ້ອນຮັບ",
+    "language": "ພາສາ",
+    "selectLanguage": "ເລືອກພາສາ"
+  },
+  "navigation": {
+    "home": "ໜ້າຫຼັກ",
+    "about": "ກ່ຽວກັບ",
+    "contact": "ຕິດຕໍ່"
+  },
+  "buttons": {
+    "save": "ບັນທຶກ",
+    "cancel": "ຍົກເລີກ",
+    "submit": "ສົ່ງ"
+  }
+} 

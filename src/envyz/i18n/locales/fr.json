@@ -1,0 +1,17 @@
+{
+  "common": {
+    "welcome": "Bienvenue",
+    "language": "Langue",
+    "selectLanguage": "Sélectionner la langue"
+  },
+  "navigation": {
+    "home": "Accueil",
+    "about": "À propos",
+    "contact": "Contact"
+  },
+  "buttons": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "submit": "Soumettre"
+  }
+} 

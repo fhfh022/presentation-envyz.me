@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PreviewRouter from '@/envyz/previews/PreviewRouter.jsx';
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'prt-home' } },
+    { params: { slug: 'prt-promo' } },
+    { params: { slug: 'prt-mobile' } },
+    { params: { slug: 'prt-extra' } },
+    { params: { slug: 'v2-discovery' } },
+    { params: { slug: 'v2-conversion' } },
+    { params: { slug: 'exp-qamock' } },
+    { params: { slug: 'exp-cart' } },
+  ];
+}
+
+const { slug } = Astro.params;
+---
+
+<Layout title={`Preview: ${slug} — envyz.me`}>
+  <div class="min-h-screen bg-surface">
+    <PreviewRouter client:only="react" slug={slug} />
+  </div>
+</Layout>
